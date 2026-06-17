@@ -1,0 +1,567 @@
+/* ============================================================
+   FASHION STORE - store.css
+   Uses: CSS Variables, Flexbox, CSS Grid, Hover Effects,
+         Responsive Design, Media Queries
+============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+    --ink:    #2b2622;
+    --paper:  #faf6f1;
+    --rose:   #c8765b;
+    --line:   #e4dcd2;
+    --muted:  #8a8077;
+    --white:  #ffffff;
+    --radius: 6px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    margin: 0;
+}
+
+h1, h2, h3, .brand, .price {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+a { color: var(--rose); }
+a:hover { color: #b3654c; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background: var(--paper) !important;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand.brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--ink) !important;
+    text-decoration: none;
+}
+
+/* Logo icon badge */
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: var(--rose);
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    flex-shrink: 0;
+}
+
+.navbar-nav .nav-link {
+    color: var(--ink) !important;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius);
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--rose) !important;
+    background: rgba(200, 118, 91, 0.06);
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--rose) !important;
+    font-weight: 600;
+}
+
+.navbar-toggler {
+    border-color: var(--line);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(200, 118, 91, 0.25);
+}
+
+/* Cart count badge */
+.cart-badge {
+    background: var(--rose);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    padding: 1px 5px;
+    vertical-align: top;
+    margin-left: -6px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ---------- Hero / Banner Section (Flexbox) ---------- */
+.hero {
+    background: linear-gradient(135deg, #f1e6dc 0%, var(--paper) 65%);
+    border-bottom: 1px solid var(--line);
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+}
+
+/* Flexbox: hero content centered */
+.hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1rem;
+    width: 100%;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.hero-sub {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    color: var(--rose);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.hero-desc {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 520px;
+    margin-bottom: 1.75rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn-rose {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: #fff;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-rose:hover {
+    background: #b3654c;
+    border-color: #b3654c;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-outline-rose {
+    border: 1px solid var(--rose);
+    color: var(--rose);
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-rose:hover {
+    background: var(--rose);
+    color: #fff;
+}
+
+/* ---------- Products Grid (CSS Grid + Media Queries) ---------- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 1199px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 767px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+}
+
+@media (max-width: 480px) {
+    .products-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Product Card (Hover Effect) ---------- */
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 12px 28px rgba(43, 38, 34, 0.1);
+    transform: translateY(-3px);
+}
+
+.product-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: #f1ece5;
+    display: block;
+}
+
+.product-card .card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-category {
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 0.2rem;
+}
+
+.product-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+    flex: 1;
+}
+
+.price {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+}
+
+/* ---------- Category Filter Pills ---------- */
+.filter-btn {
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.filter-btn:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+}
+
+.filter-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+
+/* ---------- Section Title ---------- */
+.section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    border-bottom: 2px solid var(--rose);
+    display: inline-block;
+    padding-bottom: 0.25rem;
+}
+
+/* ---------- Why-Us Strip (Flexbox) ---------- */
+.why-strip {
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 2rem 0;
+    margin-top: 2rem;
+}
+
+/* Flexbox: why items evenly spread */
+.why-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.why-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.25rem;
+    min-width: 130px;
+}
+
+.why-icon { font-size: 1.6rem; }
+
+.why-item strong {
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+.why-item span {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* ---------- Cart Page ---------- */
+.cart-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem;
+}
+
+.cart-item img {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #f1ece5;
+    flex-shrink: 0;
+}
+
+/* Responsive cart: stack on mobile */
+@media (max-width: 576px) {
+    .cart-item {
+        flex-wrap: wrap;
+    }
+    .cart-item img {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+.qty-controls button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    line-height: 1;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--muted);
+}
+
+/* ---------- Summary Card (Cart + Checkout) ---------- */
+.summary-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    position: sticky;
+    top: 80px;
+}
+
+.order-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+}
+
+.order-line:last-of-type { border-bottom: none; }
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--ink);
+    margin-top: 0.5rem;
+}
+
+/* ---------- Checkout / Login Form ---------- */
+.checkout-step {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+}
+
+.field-error {
+    color: #c0392b;
+    font-size: 0.82rem;
+    margin-top: 0.25rem;
+    min-height: 1.1em;
+}
+
+.form-control.is-invalid {
+    border-color: #c0392b;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 0.2rem rgba(192, 57, 43, 0.2);
+}
+
+.success-icon { font-size: 3rem; }
+
+/* ---------- Mission / Vision Cards (About) ---------- */
+.mission-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 2rem;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mission-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(43, 38, 34, 0.08);
+}
+
+.mission-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.mission-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+/* ---------- Team Grid (CSS Grid + Hover) ---------- */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 992px) {
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .team-grid { grid-template-columns: 1fr; }
+}
+
+.team-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(43, 38, 34, 0.09);
+}
+
+.team-card img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 3px solid var(--line);
+}
+
+.team-card h3 { font-size: 1rem; margin-bottom: 0.1rem; }
+
+/* ---------- Footer (Flexbox inside) ---------- */
+.site-footer {
+    background: #f1ece5;
+    border-top: 1px solid var(--line);
+    margin-top: 3rem;
+}
+
+.site-footer .brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.footer-heading {
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+}
+
+.footer-links { list-style: none; padding: 0; margin: 0; }
+
+.footer-links li { margin-bottom: 0.5rem; }
+
+.footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.15s ease;
+}
+
+.footer-links a:hover { color: var(--rose); }
+
+/* Flexbox: social icons row */
+.social-links {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.social-links a:hover {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: #fff;
+}
+
+/* Flexbox: footer bottom bar */
+.footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+}
+
+.footer-bottom a {
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.15s ease;
+}
+
+.footer-bottom a:hover { color: var(--rose); }
+
+/* ---------- Hero Responsive ---------- */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero-desc { font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+    .hero h1 { font-size: 1.75rem; }
+    .hero-inner { padding: 2.5rem 1rem; }
+}
